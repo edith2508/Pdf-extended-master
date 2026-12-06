@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <files-path name="workspace_docs" path="documents/" />
+    <files-path name="exports" path="exports/" />
+    <files-path name="scans" path="scans/" />
+    <files-path name="media" path="media/" />
+    <files-path name="archives" path="archives/" />
+    <files-path name="signatures" path="signatures/" />
+    <cache-path name="temp_pdfs" path="temp/" />
+    <cache-path name="shared_cache" path="." />
+</paths>

@@ -1,0 +1,1195 @@
+FORGE STUDIO 2.6 — RELIABILITY, INTELLIGENCE & PROFESSIONAL COMPLETION
+
+Comprehensive Master Implementation Prompt
+
+You are continuing development of the existing Forge Studio Android application.
+
+The current source is Forge Studio 2.5. It already contains substantial implementations of:
+
+- PDF Studio
+- Document Studio
+- Spreadsheet Studio
+- Presentation Studio
+- Image Studio
+- Video Studio
+- Audio Studio
+- Project Intelligence
+- Workflow Automation
+- Batch Processing
+- File Management
+- Editing Sessions and Recovery
+- Output Validation
+- Resource Management
+- Activity Center
+
+Your task is to evolve this existing application into a dependable, professionally engineered, unified productivity and creative workspace.
+
+This release is called:
+
+Forge Studio 2.6 — Reliability, Intelligence & Professional Completion
+
+This is not a rebuild.
+
+Do not replace working implementations with simplified alternatives. Do not remove existing functionality. Do not redesign the application by sacrificing its existing engines or workflows.
+
+Inspect the complete existing source before implementation. Understand the current architecture, identify dependencies and preserve compatible implementations.
+
+The uploaded Forge Studio 2.5 source is the starting point.
+
+---
+
+1. NON-NEGOTIABLE RULES
+
+1. Preserve all existing working functionality.
+2. Do not assume an implementation is complete merely because a class, model, screen or button exists.
+3. Do not create fake functionality, mock processing or simulated success.
+4. Every visible feature must perform a real operation.
+5. Preserve existing user files, projects, editing sessions, profiles and database records.
+6. Do not silently overwrite original files.
+7. Maintain offline-first operation and local processing.
+8. Do not introduce mandatory cloud services, accounts or online synchronization.
+9. Reuse existing engines and infrastructure instead of duplicating them.
+10. Maintain application installation and update compatibility.
+11. Avoid unnecessary changes to applicationId, namespace, package identity and storage structure.
+12. Support phones, tablets, landscape and large-screen layouts.
+13. Provide actual output validation rather than relying on file existence or successful callbacks.
+14. Implement proper error handling, cancellation and recovery.
+15. Update automated tests, documentation and cumulative changelog.
+16. Do not claim that a build, test, export or device test passed unless it actually did.
+17. Do not stop after producing an implementation plan. Proceed with implementation.
+
+When an existing capability cannot be completed because of Android API, device hardware or format limitations, provide a reliable supported alternative and document the limitation.
+
+---
+
+2. STAGE ONE — PROFESSIONAL VIDEO RENDERING ENGINE
+
+This is the highest-priority task in Forge Studio 2.6.
+
+2.1 Audit the existing video renderer
+
+Inspect:
+
+- VideoTimelineEngine
+- Video timeline models
+- Video track and clip models
+- Media decoding logic
+- Frame compositing
+- Audio mixing
+- MediaCodec encoding
+- MediaMuxer integration
+- Export settings
+- Preview renderer
+- Resource manager
+- Video Studio UI
+- Existing rendering tests
+
+Do not assume that the current multi-track compositor guarantees correct final rendering.
+
+The 2.5 source has improved multi-track compositing, audio mixing and muxing. However, the frame retrieval implementation still relies on MediaMetadataRetriever.
+
+The current code requests OPTION_CLOSEST_SYNC first and falls back to OPTION_CLOSEST only when the first request returns null.
+
+A nearby synchronization frame can be returned successfully without representing the requested timeline timestamp. Therefore, repeated or temporally inaccurate frames may occur.
+
+This must be corrected at the decoding architecture level.
+
+2.2 Implement timestamp-accurate video decoding
+
+Implement a proper video decoding pipeline.
+
+Prefer a sequential MediaExtractor + MediaCodec decoder where supported.
+
+The decoder must:
+
+- Read actual encoded video samples.
+- Decode frames in presentation-timestamp order.
+- Respect requested source timestamps.
+- Handle keyframes and inter-frame dependencies correctly.
+- Handle variable frame rates where supported.
+- Handle rotation and orientation metadata.
+- Handle different resolutions.
+- Handle decoder initialization and release safely.
+- Handle end-of-stream correctly.
+- Support cancellation.
+- Release buffers and resources reliably.
+- Detect unsupported codecs and formats.
+- Avoid repeatedly decoding the same source from the beginning for every output frame.
+
+For each timeline output timestamp, resolve the correct source timestamp using:
+
+- Timeline position.
+- Clip start time.
+- Source trim-in.
+- Source trim-out.
+- Playback speed.
+- Clip duration.
+- Supported time transformations.
+
+Use caching or decoder reuse intelligently.
+
+Do not use a keyframe-returning operation as a substitute for accurate frame decoding.
+
+MediaMetadataRetriever may remain useful for thumbnails, representative frames and lightweight preview tasks, but it must not be the foundation of accurate professional timeline rendering.
+
+2.3 Correct multi-track frame compositing
+
+Build upon the existing compositor.
+
+The renderer must correctly combine all visible tracks in the intended layer order.
+
+Support:
+
+- Multiple overlapping video tracks.
+- Track visibility.
+- Track order.
+- Clip opacity.
+- Supported blend modes.
+- Clip transforms.
+- Rotation.
+- Scaling.
+- Crop.
+- Positioning.
+- Transitions where implemented.
+- Image overlays.
+- Text overlays.
+- Shape overlays.
+- Overlay timing.
+- Clip trimming.
+- Playback speed.
+- Timeline duration.
+
+All overlapping elements must be rendered at their correct positions and times.
+
+Ensure that preview and final export follow the same compositing rules.
+
+Where preview uses a simplified lower-resolution rendering path, its visual result must still represent the same timeline state.
+
+2.4 Professional audio/video synchronization
+
+The current source already contains audio mixdown functionality.
+
+Preserve and improve it.
+
+The final render must combine:
+
+- Audio embedded in video clips.
+- Separate audio timeline clips.
+- Multiple audio tracks.
+- Track mute and visibility state where applicable.
+- Clip volume.
+- Track volume.
+- Pan.
+- Fades.
+- Supported audio effects.
+- Timeline positioning.
+- Source trimming.
+- Playback speed where supported.
+
+Mix audio into the intended timeline output with accurate synchronization.
+
+The final video container must contain the intended video and audio streams when audio is part of the project.
+
+Do not silently discard audio.
+
+Do not silently return a video-only output when audio processing or muxing fails.
+
+If the user explicitly chooses a video-only export, that is acceptable. Otherwise, a missing required audio stream must be treated as an export failure or an explicit user-approved limitation.
+
+2.5 Reliable MediaCodec and MediaMuxer lifecycle
+
+Strengthen the complete encoding and muxing lifecycle.
+
+Implement:
+
+- Encoder capability detection.
+- Supported resolution and frame-rate selection.
+- Bitrate selection.
+- Pixel-format handling.
+- Correct presentation timestamps.
+- Monotonic output timestamps.
+- Encoder input-buffer handling.
+- Encoder output-buffer handling.
+- End-of-stream signaling.
+- Muxer track registration.
+- Correct muxer start and stop ordering.
+- Audio/video synchronization.
+- Temporary output cleanup.
+- Partial output deletion on failure.
+- Final output verification.
+
+Do not assume that an encoder is available just because the device exposes a MediaCodec API.
+
+Inspect actual device capabilities.
+
+Provide clear output configuration alternatives when the selected codec or resolution is unsupported.
+
+2.6 Long video and resource-aware rendering
+
+Preserve the 2.5 improvement that removed silent two-minute truncation.
+
+Long projects must not be silently shortened.
+
+Implement:
+
+- Resource preflight.
+- Available storage checks.
+- Memory-aware frame processing.
+- Decoder reuse.
+- Bounded frame buffers.
+- Temporary-file management.
+- Progress reporting.
+- Cancellation.
+- Thermal-aware operation handling.
+- Recovery from failed rendering.
+
+If a project exceeds safe device capabilities, stop before producing an incomplete file and explain the limitation.
+
+Never label a truncated render as successful.
+
+2.7 Real video rendering tests
+
+This is mandatory.
+
+The existing tests that use static PNGs or arbitrary dummy MP4 bytes do not prove successful video rendering.
+
+Create small genuine media fixtures.
+
+Include:
+
+1. A valid MP4 with actual encoded video.
+2. A second valid MP4 with different content.
+3. A clip with audio.
+4. A separate audio file.
+5. Two overlapping video tracks.
+6. Multiple sequential clips.
+7. Text and image overlays.
+8. Clip trimming.
+9. Different clip start times.
+10. Different resolutions and orientations where practical.
+
+Run actual exports.
+
+Then inspect the generated MP4 files.
+
+Verify:
+
+- Video stream exists.
+- Audio stream exists when required.
+- Output duration is correct.
+- Frame dimensions are correct.
+- Frame timestamps are valid.
+- Frames change as expected.
+- Overlapping tracks are composited.
+- Audio is audible and synchronized.
+- Export can be reopened and decoded.
+- Cancellation does not leave misleading output.
+- Failed muxing does not produce a falsely successful result.
+
+Use pixel-level or frame-content assertions where practical.
+
+A successful callback alone is not sufficient evidence.
+
+---
+
+3. STAGE TWO — DURABLE WORKFLOW RECOVERY
+
+Forge Studio 2.5 introduced workflow checkpoints, but the complete recovery state is not persisted reliably.
+
+The current checkpoint includes important information such as:
+
+- Original input path.
+- Last valid intermediate path.
+- File category.
+- Next step index.
+- Workflow steps.
+- Completed logs and summaries.
+
+However, the persisted workflow history contains only a subset of the information needed to reconstruct the actual checkpoint.
+
+Screen-level checkpoint state is not sufficient for recovery after process termination.
+
+Complete this architecture.
+
+3.1 Persistent workflow checkpoint model
+
+Create a durable checkpoint representation.
+
+Persist all necessary information to resume safely:
+
+- Workflow execution ID.
+- Workflow definition or immutable execution snapshot.
+- Original input reference.
+- Input metadata.
+- Input content identity where appropriate.
+- Intermediate output references.
+- Current step index.
+- Completed step indexes.
+- Step results.
+- Step logs.
+- Output validation results.
+- Current execution status.
+- Failure information.
+- Retry information.
+- Creation and update timestamps.
+- Required execution settings.
+- Recovery metadata.
+
+Do not store temporary screen state as the only source of recovery information.
+
+Use Room and managed file storage appropriately.
+
+Avoid storing large binary files directly in workflow history records.
+
+3.2 Checkpoint integrity
+
+Before resuming:
+
+- Confirm the workflow definition is available.
+- Confirm the original input still exists or is recoverable.
+- Confirm the last valid intermediate file exists.
+- Validate its file type and content.
+- Confirm the next step is compatible with the current output.
+- Verify that the output has not been unexpectedly modified.
+- Verify that required resources are available.
+
+If a checkpoint is invalid, do not resume from it blindly.
+
+Offer a safe recovery route.
+
+3.3 Resume from Activity Center
+
+Implement a real Resume action.
+
+The Activity Center must support:
+
+- Interrupted workflow inspection.
+- Failed workflow inspection.
+- Resume where safe.
+- Retry where safe.
+- Restart from the beginning where appropriate.
+- Cancel.
+- Remove history without deleting user-owned outputs.
+- Open the related project.
+- Inspect previous outputs.
+- Inspect execution logs.
+
+The Resume action must use the persisted checkpoint, not an in-memory callback.
+
+3.4 Process-death recovery
+
+Test the following:
+
+1. Start a workflow.
+2. Complete one or more steps.
+3. Persist a checkpoint.
+4. Terminate the application process.
+5. Reopen the application.
+6. Inspect the interrupted workflow.
+7. Resume from the last valid checkpoint.
+8. Verify that completed steps are not repeated unnecessarily.
+9. Verify that outputs are not duplicated or overwritten.
+10. Verify that final results are correct.
+
+Also test missing intermediate files, corrupted checkpoints, insufficient storage and incompatible workflow changes.
+
+3.5 Workflow definition versioning
+
+A workflow may change after an execution has started.
+
+Do not resume an old execution using an incompatible, silently modified definition.
+
+Persist an immutable execution snapshot or an equivalent versioned representation.
+
+If migration is supported, validate it explicitly.
+
+Otherwise, explain why the workflow must be restarted.
+
+---
+
+4. STAGE THREE — COMPLETE SHARED INSPECTOR INTEGRATION
+
+The 2.5 source contains UniversalInspectorScaffold, but specialized studio screens still follow separate integration paths.
+
+Complete the shared inspector architecture.
+
+4.1 Shared inspector shell
+
+Use a common inspector shell across the application.
+
+Support:
+
+- Context-sensitive sections.
+- Selected object information.
+- Expandable groups.
+- Reusable controls.
+- Property validation.
+- Reset controls.
+- Undo/redo integration.
+- Consistent spacing.
+- Consistent interaction.
+- Accessible labels.
+- Keyboard input.
+- Error and disabled states.
+
+Avoid duplicating the same inspector infrastructure in each studio.
+
+4.2 Retain specialized inspectors
+
+Do not make every studio inspector identical.
+
+The shared shell must host specialized controls.
+
+Document Studio
+
+- Text formatting.
+- Paragraph properties.
+- Page layout.
+- Tables.
+- Images.
+- Sections.
+- Headers and footers.
+
+Spreadsheet Studio
+
+- Cell properties.
+- Number formatting.
+- Formulas.
+- Row and column settings.
+- Sheet settings.
+- Data validation.
+
+Presentation Studio
+
+- Slide properties.
+- Object properties.
+- Positioning.
+- Alignment.
+- Layering.
+- Typography.
+- Theme and layout settings.
+
+Image Studio
+
+- Layer properties.
+- Mask properties.
+- Selection properties.
+- Transformations.
+- Adjustments.
+- Retouching settings.
+
+Video Studio
+
+- Clip properties.
+- Timeline timing.
+- Transformations.
+- Opacity.
+- Effects.
+- Track properties.
+- Audio properties.
+
+Audio Studio
+
+- Track settings.
+- Clip settings.
+- Volume.
+- Pan.
+- Fades.
+- Effects.
+- Automation.
+
+4.3 Adaptive inspector behaviour
+
+On phones:
+
+- Use contextual bottom sheets or compact panels.
+- Preserve access to the main editing workspace.
+- Avoid covering essential controls unnecessarily.
+- Allow users to dismiss and reopen inspectors naturally.
+
+On tablets and large screens:
+
+- Use adaptive side panels.
+- Preserve workspace space.
+- Support resizing or layout adaptation where appropriate.
+
+4.4 Actual UI testing
+
+Do not test only the existence of the inspector component.
+
+Test the real studio screens.
+
+Verify:
+
+- Opening the inspector.
+- Selecting an object.
+- Changing a property.
+- Updating the underlying model.
+- Previewing the change.
+- Undoing and redoing.
+- Saving.
+- Reopening the project.
+- Restoring the property value.
+
+---
+
+5. STAGE FOUR — PROJECT INTELLIGENCE COMPLETION
+
+Preserve and improve the project-centric architecture introduced in 2.5.
+
+Projects must act as meaningful workspaces connecting files, assets, drafts, tasks, history and workflows.
+
+5.1 Project continuity
+
+Improve:
+
+- Project state restoration.
+- Recent activity.
+- Working drafts.
+- Related assets.
+- Generated outputs.
+- Editing history.
+- Workflow history.
+- Project tasks.
+- Recovery information.
+
+A user must be able to close the application and continue working without losing the project's meaningful state.
+
+5.2 Asset lineage
+
+Preserve the source-to-output relationship model.
+
+Examples:
+
+Source PDF → Extracted document → Edited document → Final PDF.
+
+Video project → Selected frame → Edited image → Presentation asset.
+
+Spreadsheet → Chart → Presentation.
+
+Support:
+
+- Source relationships.
+- Derived assets.
+- Related outputs.
+- Transformation descriptions.
+- Studio origin.
+- Creation time.
+- Project association.
+
+Avoid unnecessary duplication of large files.
+
+Do not delete a source file just because a derived output is deleted.
+
+5.3 Cross-studio continuity
+
+Improve transitions between studios.
+
+Users should be able to continue a task in another studio without repeatedly selecting the same file or configuring the same information.
+
+Examples:
+
+- Open a PDF in PDF Studio and send extracted content to Document Studio.
+- Use spreadsheet data in a presentation.
+- Reuse image assets across documents and presentations.
+- Extract audio from a video project.
+- Export a video frame into Image Studio.
+- Add generated outputs to an existing project.
+
+All transfers must preserve relevant metadata and source relationships.
+
+5.4 Project state consistency
+
+Ensure project records, asset references and actual files remain consistent.
+
+Handle:
+
+- Missing files.
+- Renamed files.
+- Moved files.
+- Deleted files.
+- Failed output commits.
+- Restored versions.
+- Duplicate imports.
+
+Do not silently display stale project references as valid files.
+
+Provide repair or relinking options where appropriate.
+
+---
+
+6. STAGE FIVE — WORKFLOW AUTOMATION COMPLETION
+
+Preserve the existing visual workflow builder and built-in templates.
+
+Complete the execution and management experience.
+
+6.1 Workflow builder
+
+Support:
+
+- Manual start.
+- Input selection.
+- Processing steps.
+- Conditional branches.
+- Output configuration.
+- Validation.
+- Completion actions.
+
+Only expose operations supported by actual engines.
+
+Make the workflow understandable to ordinary users.
+
+6.2 Workflow execution
+
+Provide:
+
+- Step-level progress.
+- Step-level results.
+- Error identification.
+- Cancellation.
+- Safe retry.
+- Persistent checkpoints.
+- Output validation.
+- Recovery.
+- Execution history.
+
+Do not repeat completed steps unnecessarily.
+
+6.3 Workflow and batch unification
+
+Workflow execution and batch processing should use a consistent execution foundation.
+
+A batch operation must be able to use a saved workflow configuration.
+
+A workflow must be able to process multiple inputs where supported.
+
+Maintain distinct concepts for:
+
+- Workflow definition.
+- Workflow execution.
+- Batch queue.
+- Individual task status.
+- Output registration.
+
+Avoid creating two independent systems for equivalent processing tasks.
+
+6.4 Template reliability
+
+Review all built-in templates.
+
+For each template, verify:
+
+- Required input type.
+- Supported operations.
+- Dependencies.
+- Output type.
+- Validation.
+- Failure handling.
+
+Remove or disable templates that cannot execute fully.
+
+Do not advertise a workflow as available when one of its required processing steps is missing.
+
+---
+
+7. STAGE SIX — RESOURCE MANAGEMENT AND PROCESSING RELIABILITY
+
+The existing resource manager includes memory and thermal telemetry, operation priority checks and storage preflight.
+
+Improve it into a more complete resource-aware execution system.
+
+7.1 Resource-aware operation management
+
+Consider:
+
+- Available memory.
+- Storage availability.
+- CPU load where reasonably measurable.
+- Device thermal state.
+- Battery impact.
+- File size.
+- Media duration.
+- Image dimensions.
+- Workbook complexity.
+- Project size.
+- Number of active operations.
+
+Use realistic resource estimates.
+
+Do not pretend to know exact completion times when they cannot be estimated reliably.
+
+7.2 Operation scheduling
+
+Introduce a controlled scheduling mechanism where appropriate.
+
+Support:
+
+- Interactive operation priority.
+- Background task admission.
+- Resource limits.
+- Queued tasks.
+- Safe cancellation.
+- Task state persistence.
+- Conflict prevention.
+
+Do not introduce aggressive preemption that risks corrupting active editing sessions.
+
+An operation should be paused or delayed only where the underlying engine can support it safely.
+
+7.3 Large-file processing
+
+Review the complete application for unnecessary full-file memory loading.
+
+Use:
+
+- Streaming.
+- Chunked processing.
+- Bounded caches.
+- Temporary files.
+- Decoder reuse.
+- Incremental processing.
+- Safe cleanup.
+
+Focus particularly on large PDFs, images, videos, audio projects and spreadsheets.
+
+7.4 Failure recovery
+
+Every heavy operation must have predictable failure behaviour.
+
+Test:
+
+- Low storage.
+- Low memory.
+- Unsupported codec.
+- Invalid input.
+- Corrupted source.
+- Cancellation.
+- Application process termination.
+- Thermal restrictions.
+- Failed output registration.
+
+Preserve valid source and intermediate files.
+
+---
+
+8. STAGE SEVEN — COMPLETE UI JOURNEYS AND PRODUCT QUALITY
+
+The existing UI tests cover several components, but they do not establish complete application reliability.
+
+Implement realistic end-to-end journeys.
+
+8.1 File import and routing
+
+Test:
+
+1. Import a PDF.
+2. Import a DOCX.
+3. Import an XLSX.
+4. Import a PPTX.
+5. Import an image.
+6. Import a video.
+7. Import an audio file.
+8. Open each file from the Files workspace.
+9. Verify correct studio routing.
+10. Verify unsupported files receive a clear explanation.
+
+8.2 Editing and export journeys
+
+Test complete operations:
+
+- Document editing and export.
+- Spreadsheet editing and export.
+- Presentation editing and export.
+- Image editing and export.
+- Video timeline editing and rendering.
+- Audio editing and export.
+- PDF editing and export.
+
+Verify actual output content.
+
+8.3 Workflow journeys
+
+Test:
+
+- Create workflow.
+- Configure workflow.
+- Preview workflow.
+- Execute workflow.
+- Interrupt workflow.
+- Resume workflow.
+- Validate outputs.
+- Add outputs to a project.
+
+8.4 Project journeys
+
+Test:
+
+- Create project.
+- Add files.
+- Edit files.
+- Create derived assets.
+- Open another studio.
+- Return to the project.
+- Recover an editing session.
+- Inspect asset lineage.
+- Export project outputs.
+
+8.5 Adaptive UI testing
+
+Run critical journeys on:
+
+- Compact phone layout.
+- Large phone layout.
+- Tablet layout.
+- Landscape layout.
+
+Ensure navigation, inspector, timeline and editing controls remain usable.
+
+Do not treat a screen that merely renders without crashing as a completed UI test.
+
+---
+
+9. STAGE EIGHT — DATABASE, METADATA AND RELEASE INTEGRITY
+
+9.1 Room schema management
+
+The current source has:
+
+- Room database version 3.
+- exportSchema enabled.
+- Migration 1→2.
+- Migration 2→3.
+
+However, the uploaded package does not include the expected exported schema JSON snapshots.
+
+Correct this.
+
+Requirements:
+
+- Generate the current schema snapshot.
+- Include schema snapshots in the project.
+- Ensure migration configuration points to the correct schema location.
+- Test migration from version 1 to version 2.
+- Test migration from version 2 to version 3.
+- Test migration from version 1 directly to version 3 through the registered migration path.
+- Verify existing user data survives.
+- Add tests for the new workflow checkpoint schema.
+- Add tests for project and asset relationship integrity.
+- Never use destructive migration as a shortcut.
+
+If a future database version is necessary, implement it deliberately and preserve all previous migration paths.
+
+9.2 Product metadata
+
+The current "metadata.json" identifies the application as Forge Studio but still declares:
+
+"MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+
+This conflicts with the offline-first product architecture.
+
+Review and correct product metadata.
+
+Do not advertise server-side AI, Gemini or cloud capabilities unless they genuinely exist and are intentionally part of the product.
+
+Keep documentation, metadata and actual dependencies consistent.
+
+9.3 Application identity
+
+Preserve the existing applicationId and package identity unless there is a deliberate, documented migration requirement.
+
+Do not casually change:
+
+- Application ID.
+- Namespace.
+- Database name.
+- Existing storage locations.
+- User-data paths.
+
+Review versionName and versionCode progression.
+
+---
+
+10. STAGE NINE — DESIGN AND INTERACTION REFINEMENT
+
+Improve the consistency of the entire application without unnecessarily redesigning already successful areas.
+
+10.1 Shared visual system
+
+Maintain consistent:
+
+- Typography.
+- Colors.
+- Spacing.
+- Cards.
+- Dialogs.
+- Bottom sheets.
+- Navigation.
+- Inspectors.
+- Menus.
+- Empty states.
+- Loading states.
+- Error states.
+- Confirmation experiences.
+
+The application should feel like one premium product.
+
+10.2 Workspace behaviour
+
+Preserve adaptive layouts.
+
+Phone:
+
+- Compact navigation.
+- Contextual controls.
+- Bottom sheets where appropriate.
+- Clear editing focus.
+
+Tablet:
+
+- Adaptive side panels.
+- Wider workspace.
+- Better multi-panel use.
+- More visible project context.
+
+Landscape:
+
+- Use available screen space intelligently.
+- Avoid excessive scrolling.
+- Preserve access to primary actions.
+
+10.3 Interaction quality
+
+Improve:
+
+- Touch response.
+- Selection.
+- Drag and drop where appropriate.
+- Keyboard navigation.
+- Context menus.
+- Undo and redo.
+- Editing feedback.
+- Processing feedback.
+- Confirmation.
+
+Do not introduce decorative animation at the expense of responsiveness.
+
+---
+
+11. IMPLEMENTATION ROADMAP
+
+Complete this release in the following order.
+
+Phase A — Video rendering reliability
+
+Complete:
+
+- Accurate timestamp decoding.
+- Multi-track compositing.
+- Audio mixing.
+- Final muxing.
+- Resource-aware rendering.
+- Genuine MP4 tests.
+
+Do not proceed to claim video reliability until real export tests pass.
+
+Phase B — Durable workflow recovery
+
+Complete:
+
+- Persistent checkpoints.
+- Immutable execution snapshots.
+- Activity Center resume.
+- Process-death recovery.
+- Safe retry.
+
+Phase C — Unified inspectors
+
+Complete:
+
+- Shared inspector integration.
+- Studio-specific controls.
+- Adaptive phone/tablet behaviour.
+- Actual screen-level tests.
+
+Phase D — Project intelligence
+
+Complete:
+
+- Project continuity.
+- Asset lineage.
+- Cross-studio transitions.
+- State consistency.
+
+Phase E — Workflow automation
+
+Complete:
+
+- Workflow execution reliability.
+- Batch integration.
+- Template verification.
+- Recovery and execution history.
+
+Phase F — Resource management
+
+Complete:
+
+- Resource-aware admission.
+- Large-file processing.
+- Safe scheduling.
+- Failure handling.
+
+Phase G — Product verification
+
+Complete:
+
+- End-to-end UI journeys.
+- Database snapshots.
+- Migration tests.
+- Metadata cleanup.
+- Design refinement.
+- Compatibility checks.
+- Documentation.
+
+You may divide phases into smaller implementation tasks internally.
+
+Do not omit requirements simply because the implementation is extensive.
+
+If dependencies require a different order, document the reason and retain the full scope.
+
+---
+
+12. REQUIRED TESTING AND ACCEPTANCE CRITERIA
+
+Forge Studio 2.6 must be evaluated against actual behaviour.
+
+Video acceptance
+
+- Correct frame decoding at requested timestamps.
+- Correct overlapping track compositing.
+- Correct timeline positioning.
+- Correct overlays.
+- Correct audio mixing.
+- Correct final audio/video synchronization.
+- Successful MP4 export.
+- Correct output duration.
+- Correct video dimensions.
+- Successful reopening and decoding.
+- No silent truncation.
+- Safe cancellation.
+
+Workflow acceptance
+
+- Complete checkpoint persistence.
+- Recovery after process death.
+- Resume from Activity Center.
+- No unnecessary repeated completed steps.
+- Safe handling of missing intermediates.
+- No duplicate or overwritten outputs.
+
+Inspector acceptance
+
+- Shared inspector used by actual studio screens.
+- Specialized controls preserved.
+- Changes update the underlying model.
+- Undo/redo works where supported.
+- Changes persist after reopening.
+
+Project acceptance
+
+- Project state persists.
+- Asset lineage is correct.
+- Missing assets are handled.
+- Cross-studio transfers preserve references.
+- Generated outputs are registered correctly.
+
+Resource acceptance
+
+- Large operations do not unnecessarily exhaust memory.
+- Cancellation is safe.
+- Insufficient storage is detected.
+- Temporary files are cleaned safely.
+- Original files remain intact.
+
+Database acceptance
+
+- Schema snapshots included.
+- All migrations tested.
+- Existing user data preserved.
+- Workflow checkpoints survive application restart.
+
+UI acceptance
+
+- Critical workflows complete on phones and tablets.
+- No dead controls.
+- No fake success messages.
+- No broken navigation.
+- No hidden critical actions.
+
+---
+
+13. FINAL DELIVERABLES
+
+At the end of Forge Studio 2.6, provide:
+
+1. Complete updated Android source project.
+2. Updated architecture documentation.
+3. Updated cumulative changelog.
+4. Video rendering architecture report.
+5. Workflow recovery implementation report.
+6. Shared inspector integration report.
+7. Project intelligence improvements report.
+8. Resource management report.
+9. Database schema snapshots.
+10. Migration test report.
+11. UI journey test report.
+12. Known limitations report.
+13. Build and APK generation results, if successfully completed.
+14. Device compatibility notes.
+15. List of incomplete or deferred features.
+
+Clearly distinguish:
+
+- Implemented in source.
+- Automated-test verified.
+- Build verified.
+- Real-media verified.
+- Device tested.
+- Not yet verified.
+
+Never claim production readiness based only on the existence of source code.
+
+---
+
+14. FINAL PRODUCT VISION
+
+Forge Studio must become a unified professional productivity and creative workspace.
+
+The user should be able to:
+
+- Open files directly in the correct studio.
+- Work across different file types.
+- Create and manage projects.
+- Understand source and derived asset relationships.
+- Continue work across studios.
+- Automate repeated operations.
+- Process multiple files safely.
+- Edit images, videos and audio with dependable engines.
+- Recover interrupted work.
+- Resume workflows after application termination.
+- Inspect and validate actual outputs.
+- Manage files and projects without unnecessary repeated actions.
+
+The system must remain offline-first, responsive and reliable.
+
+Do not add complexity simply to increase the feature count.
+
+Prioritize actual processing quality, file integrity, recovery, consistency and user control.
+
+Forge Studio 2.6 is successful only when the powerful architecture introduced in 2.5 becomes dependable in real-world use.
+
+Begin by inspecting the complete Forge Studio 2.5 source and creating an implementation dependency map.
+
+Then proceed directly with Phase A.
+
+Do not stop at planning. Implement the complete release in the existing project, preserve all previous capabilities and provide a transparent final verification report.

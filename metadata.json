@@ -1,0 +1,8 @@
+{
+  "name": "Forge Studio",
+  "description": "Offline-first professional multi-format productivity and creative studio for Android: PDF, Documents, Spreadsheets, Presentations, Images, Video, Audio, Projects, Workflows, and Batch Processing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

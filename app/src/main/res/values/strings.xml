@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Forge Studio</string>
+    <string name="app_tagline">Offline All-in-One Productivity Studio</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_workflows">Workflows</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_queue">Queue</string>
+    <string name="nav_settings">Settings</string>
+    <string name="offline_badge">100% Local &amp; Private</string>
+    <string name="scan_document">Scan Document</string>
+    <string name="import_pdf">Import File</string>
+    <string name="search_tools_hint">Search tools, files, or actions (e.g. “make image smaller”)…</string>
+    <string name="search_files_hint">Search files, tags, folders…</string>
+    <string name="empty_workspace_title">Your Offline Studio Is Ready</string>
+    <string name="empty_workspace_subtitle">Import PDFs, photos, video, audio, or text files directly into any tool—or build a project. Everything runs locally on your device.</string>
+    <string name="signed_warning">This document contains a digital signature. Modifying or saving changes may invalidate existing cryptographic signatures.</string>
+    <string name="ocr_disclaimer">Offline OCR uses an on-device Latin script model. Always review recognized text for critical accuracy.</string>
+    <string name="compare_disclaimer">Automated text and visual diff summary for review convenience; not a certified legal or forensic comparison.</string>
+    <string name="handwritten_vs_digital_note">Handwritten signatures add a visual graphic to the page and are not cryptographic digital certificates.</string>
+    <string name="local_analysis_note">Runs deterministically on your device with zero cloud AI or external uploads.</string>
+</resources>

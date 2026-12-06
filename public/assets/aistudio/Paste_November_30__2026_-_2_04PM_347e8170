@@ -1,0 +1,1131 @@
+COMPLETE PRODUCT TRANSFORMATION AND UPGRADE PROMPT
+
+Existing Application → All-in-One Productivity Studio
+
+You are working with an existing application source-code project supplied with this prompt.
+
+Your task is to transform the existing application into a professional-grade, offline-first, multi-category productivity platform.
+
+This is an UPGRADE AND EXPANSION of an existing application, not a request to create another basic prototype or unnecessarily rebuild everything from scratch.
+
+You must inspect the entire supplied project before making changes. Understand its existing functionality, identify what works, identify incomplete or defective features, and preserve useful working implementations.
+
+Do not assume that an existing feature works merely because its screen, button, menu entry or code module exists.
+
+The finished product must be a real, usable application with functional tools, polished workflows, reliable processing and a consistent user experience.
+
+---
+
+PART 1 — PRODUCT IDENTITY AND VISION
+
+1.1 New product identity
+
+The application must evolve beyond its original PDF-only identity.
+
+Create a professional, memorable brand name suitable for a broad productivity platform.
+
+The new brand must represent an application that can work with:
+
+- PDF files
+- Images
+- Videos
+- Audio
+- Documents and text
+- Archives and general files
+- Future productivity categories
+
+Do not keep a PDF-specific product identity as the main brand.
+
+Choose an appropriate broader product name and apply it consistently to the visible application branding, home screen, navigation, icons, onboarding and other user-facing areas.
+
+Before changing application IDs, package identifiers, signing configuration or persistent storage identifiers, inspect the migration implications. Do not introduce an upgrade that causes existing users to lose data or prevents installation over the existing application.
+
+1.2 Product vision
+
+Build an All-in-One Productivity Studio.
+
+The application should help users create, edit, convert, organize, inspect, process, optimize and manage different types of files.
+
+The user should be able to complete complex tasks without repeatedly opening separate applications or unnecessarily importing and exporting intermediate files.
+
+The product must be:
+
+- Professional.
+- Reliable.
+- Offline-first.
+- Privacy-focused.
+- Easy to understand.
+- Feature-rich without being cluttered.
+- Expandable to new categories.
+- Suitable for Android phones, tablets and Web.
+
+1.3 Non-negotiable privacy decisions
+
+The application must operate entirely locally.
+
+Mandatory restrictions:
+
+- No cloud synchronization.
+- No cloud-based AI.
+- No automatic uploading of user files.
+- No remote document processing.
+- No hidden transmission of file contents or metadata.
+- No mandatory account registration.
+- No online dependency for core functionality.
+- No external server requirement for normal application use.
+
+Local AI models may be optionally downloaded by the user, managed locally and removed whenever desired. Model downloads must be clearly identified as downloads, not document uploads.
+
+If any existing functionality requires internet access, inspect it and remove the dependency or clearly identify it as a non-essential external function. The core application must remain usable offline.
+
+---
+
+PART 2 — FIRST PRIORITY: COMPLETE USER EXPERIENCE REDESIGN
+
+The existing user experience must be redesigned comprehensively.
+
+Do not simply change colours, fonts, icons or button shapes while retaining confusing workflows.
+
+The application's interaction model must be improved.
+
+2.1 Critical direct-tool workflow
+
+One of the major defects in the current version is that a user can open a specific tool, upload a file, get redirected to the general workspace, and then have to select the same file again.
+
+This behaviour must be eliminated throughout the application.
+
+Mandatory example:
+
+Current defective experience:
+
+1. User opens PDF to Image.
+2. User selects a PDF.
+3. Application imports it into the general workspace.
+4. User returns to PDF to Image.
+5. User selects the same PDF again.
+
+Required experience:
+
+1. User opens PDF to Image.
+2. User selects a PDF.
+3. The selected PDF immediately becomes the active input inside PDF to Image.
+4. User configures conversion.
+5. User previews and converts.
+6. User saves, shares or continues with the output.
+
+Apply the same principle to every category.
+
+Examples:
+
+- Image Compressor → select image → image opens directly in the compressor.
+- Video Trimmer → select video → video opens directly in the trimming workspace.
+- Audio Converter → select audio → audio opens directly in the conversion workspace.
+- OCR → select document or image → OCR workflow opens directly.
+- PDF Editor → select PDF → editor opens with that PDF.
+
+A general library may register the imported file, but library registration must never interrupt the user's active tool workflow.
+
+2.2 Universal file entry points
+
+Every suitable tool must support:
+
+- Import from device.
+- Select from the application library.
+- Open recent files.
+- Open from a project.
+- Android share/intents where supported.
+- System file picker.
+- Web file picker and drag-and-drop where supported.
+- Multiple file selection where appropriate.
+
+Every entry point must open the selected file directly in the relevant workflow.
+
+Avoid duplicate imports when the file already exists in the library.
+
+2.3 Preserve task state
+
+Users must not lose their work when navigating between screens.
+
+Preserve where applicable:
+
+- Selected files.
+- Active document or media.
+- Editing state.
+- Current page or timeline position.
+- Zoom level.
+- Selected objects.
+- Tool settings.
+- Operation sequence.
+- Output settings.
+- Unsaved changes.
+- Current project.
+- Processing status.
+
+Implement appropriate autosave, recovery and unsaved-change warnings.
+
+Do not silently discard user work.
+
+2.4 Consistent output workflow
+
+After every successful operation, provide relevant actions:
+
+- Preview output.
+- Save.
+- Save As.
+- Choose destination.
+- Share.
+- Print where supported.
+- Open in another compatible tool.
+- Add to an existing project.
+- Continue editing.
+- Run another compatible operation.
+- Return to the originating workflow.
+
+Preserve the original source by default.
+
+Never overwrite user files without explicit confirmation.
+
+---
+
+PART 3 — NEW APPLICATION NAVIGATION
+
+Redesign the application's complete navigation system.
+
+Recommended primary sections:
+
+1. Home
+2. Tools
+3. Files
+4. Projects
+5. Workspace
+6. Activity
+7. Settings
+
+Adapt navigation appropriately to Android phones, tablets and Web.
+
+3.1 Home screen
+
+Provide:
+
+- Universal tool and file search.
+- Recent files.
+- Recent projects.
+- Continue working.
+- Favourite tools.
+- Frequently used tools.
+- Quick Import.
+- Quick Scan.
+- Create.
+- Edit.
+- Convert.
+- Processing queue.
+- Recent results.
+- Category shortcuts.
+
+Keep the home screen organized and visually balanced.
+
+Avoid displaying every available tool on the home screen.
+
+3.2 Tool discovery
+
+All tools must be searchable.
+
+Support searching by:
+
+- Tool name.
+- Action.
+- File format.
+- Category.
+- Common alternative wording.
+
+For example, searching "make image smaller" should find image compression tools.
+
+Every tool listing must provide:
+
+- Name.
+- Description.
+- Supported input types.
+- Supported output types.
+- Relevant limitations.
+- Clear entry point.
+
+3.3 Universal search
+
+Provide one search experience that can search tools and available files.
+
+Clearly separate search results into categories such as tools, files and projects.
+
+Never imply that the application can search inside encrypted or unsupported content.
+
+---
+
+PART 4 — UNIVERSAL FILE LIBRARY
+
+Build one unified file library with dedicated category views.
+
+The library must manage:
+
+- PDFs.
+- Images.
+- Videos.
+- Audio.
+- Documents.
+- Archives.
+- Other supported files.
+
+Provide category-specific browsing without fragmenting the underlying library.
+
+4.1 Library functionality
+
+Implement:
+
+- Folder browsing.
+- Search by filename.
+- Content search when text is available and accessible.
+- Recent files.
+- Favorites.
+- Tags.
+- Collections.
+- File type filters.
+- Sorting.
+- File details.
+- Rename.
+- Copy.
+- Move.
+- Delete.
+- Recently deleted.
+- Recovery.
+- Duplicate detection.
+- Multi-selection.
+- Batch rename.
+- Batch processing.
+- Thumbnail and preview generation.
+
+Respect Android and Web file access and permission restrictions.
+
+Do not falsely claim unrestricted filesystem access.
+
+4.2 File continuity
+
+When a user opens a file from the library, it must open in an appropriate viewer or workspace.
+
+When a user chooses a tool first and then selects a library file, it must open directly inside that tool.
+
+Do not require unnecessary import or selection steps.
+
+---
+
+PART 5 — PROJECT MANAGEMENT
+
+Introduce Projects to group related files and work.
+
+A project may contain:
+
+- Original source files.
+- Edited versions.
+- Intermediate results where useful.
+- Final outputs.
+- Related documents.
+- Saved workflows.
+- Project notes.
+- Processing history.
+
+Example: a business-document project may contain receipts, images, scanned PDFs, extracted tables and final reports.
+
+Avoid duplicating large source files unnecessarily.
+
+Support:
+
+- Create project.
+- Rename project.
+- Add/remove files.
+- Organize files.
+- Search within a project.
+- Resume project work.
+- View project history.
+- Delete project without unexpectedly deleting source files.
+
+---
+
+PART 6 — SPECIALIZED WORKSPACES
+
+Do not force all file types into one generic editor.
+
+Create specialized workspaces with shared navigation and file handling but category-appropriate editing controls.
+
+6.1 PDF STUDIO
+
+Preserve and substantially upgrade the existing PDF Studio.
+
+It must include:
+
+Read and Review
+
+- PDF viewing.
+- Page navigation.
+- Search.
+- Text selection and copying.
+- Zoom.
+- Bookmarks.
+- Annotations.
+- Highlights.
+- Comments.
+- Form filling.
+- Document information.
+
+Edit
+
+- Text editing where technically supported.
+- Object editing where supported.
+- Add text.
+- Add images.
+- Add links.
+- Add shapes.
+- Stamps.
+- Annotation editing.
+- Page editing.
+- Headers and footers.
+- Page numbers.
+- Watermarks.
+- Bookmarks and table of contents.
+- Page labels.
+
+Page management
+
+- Merge.
+- Split.
+- Extract pages.
+- Delete pages.
+- Reorder.
+- Rotate.
+- Crop.
+- Remove blank pages.
+- Advanced split rules.
+- N-up and booklet layout.
+
+Optimization and repair
+
+- Compress.
+- Flatten.
+- Repair.
+- Optimize.
+- PDF/A conversion.
+- PDF/A validation.
+
+Security
+
+- Password protection.
+- Unlock using a legitimately supplied password.
+- Permission inspection.
+- Signature verification.
+- Certificate-based digital signatures.
+- Certificate management.
+- Signature audit reports.
+- Secure redaction.
+- Metadata and hidden information removal.
+- Sanitization.
+
+Extraction and conversion
+
+- Extract text.
+- Extract images.
+- PDF to Word.
+- Word to PDF.
+- PDF to Excel.
+- PDF to CSV.
+- Excel to PDF.
+- PDF to images.
+- Images to PDF.
+- PowerPoint to PDF.
+- OCR.
+- Table extraction.
+
+Comparison and accessibility
+
+- Text comparison.
+- Visual comparison.
+- Advanced comparison reports.
+- Accessibility checking.
+- Document version history.
+
+Forms and business documents
+
+- Create fillable forms.
+- Invoice creation.
+- Receipt creation.
+- Quote creation.
+
+Preserve the existing 60-tool product scope, including all tools from the original catalogue and the professional additions.
+
+Every tool must be audited for real functionality, not merely its presence in navigation.
+
+Unified PDF Studio requirements
+
+Users should be able to perform compatible operations in one coordinated document session.
+
+For example:
+
+Open PDF → reorder pages → add page numbers → insert images → add annotations → redact content → compress → export.
+
+Support:
+
+- Undo and redo.
+- Autosave.
+- Manual save.
+- Save As.
+- Recovery.
+- Unsaved-change indication.
+- Multi-selection.
+- Contextual settings.
+- Preview.
+- Preserve original by default.
+
+Warn users that modifications may invalidate existing digital signatures.
+
+Redaction must permanently remove underlying content. A black or white overlay is not secure redaction.
+
+If a particular type of PDF content cannot be edited reliably, explain the limitation instead of pretending that the operation succeeded.
+
+6.2 IMAGE STUDIO
+
+Create a complete dedicated image workspace.
+
+Image features must include:
+
+Basic editing
+
+- Crop.
+- Rotate.
+- Flip.
+- Resize.
+- Aspect-ratio control.
+- Canvas resizing.
+- Straightening.
+
+Image adjustments
+
+- Brightness.
+- Contrast.
+- Exposure.
+- Saturation.
+- Temperature.
+- Tint.
+- Highlights.
+- Shadows.
+- Sharpness.
+- Blur.
+- Filters.
+- Colour adjustment.
+
+Advanced editing
+
+- Background removal.
+- Background replacement.
+- Image enhancement.
+- Noise reduction.
+- Watermark.
+- Text insertion.
+- Shapes.
+- Drawing.
+- Layers where supported.
+- Image composition.
+- Transparency.
+- Border and frame tools.
+
+Image optimization
+
+- Compression.
+- Target file size where feasible.
+- Resolution adjustment.
+- Format conversion.
+- Batch conversion.
+- Batch resizing.
+- Batch compression.
+
+Image inspection
+
+- Dimensions.
+- Resolution.
+- File size.
+- Colour information.
+- Metadata.
+- EXIF inspection.
+- Metadata removal.
+- Duplicate detection.
+
+Supported formats
+
+Support common formats such as JPEG, PNG, WebP, BMP, GIF and TIFF where the platform and processing libraries allow.
+
+Clearly communicate unsupported formats and animation limitations.
+
+The workspace should offer preview, undo/redo, non-destructive editing where practical and reliable export.
+
+6.3 VIDEO STUDIO
+
+Create a dedicated video workspace.
+
+Initial capabilities:
+
+- Video playback.
+- Timeline navigation.
+- Trim.
+- Split.
+- Merge.
+- Crop.
+- Resize.
+- Rotate.
+- Resolution selection.
+- Frame-rate selection.
+- Compression.
+- Format conversion.
+- Extract audio.
+- Extract frames.
+- Mute.
+- Volume adjustment.
+- Basic subtitle and caption support.
+- Batch conversion where appropriate.
+
+Support common formats and codecs according to actual platform capability.
+
+Show estimated output size where possible.
+
+Avoid freezing the interface during processing.
+
+Advanced multi-track editing can be added in a later expansion, but the application should be designed to accommodate it.
+
+6.4 AUDIO STUDIO
+
+Create a dedicated audio workspace.
+
+Include:
+
+- Audio playback.
+- Waveform display.
+- Trim.
+- Split.
+- Merge.
+- Format conversion.
+- Compression.
+- Volume adjustment.
+- Noise reduction.
+- Silence removal.
+- Speed adjustment.
+- Audio extraction from video.
+- Recording where supported.
+- Speech-to-text transcription.
+
+Provide playback preview and accurate processing status.
+
+6.5 DOCUMENT AND TEXT STUDIO
+
+Include:
+
+- Document creation.
+- Text extraction.
+- OCR.
+- Document conversion.
+- Formatting and cleanup.
+- Comparison.
+- Translation.
+- Summarization using local AI.
+- Table extraction.
+- Structured information extraction.
+- Document templates.
+- Export to supported formats.
+
+Preserve document structure and formatting when feasible.
+
+Clearly identify any conversion that cannot preserve the original layout.
+
+6.6 FILE UTILITIES
+
+Include:
+
+- ZIP creation.
+- ZIP extraction.
+- Archive browsing.
+- Batch renaming.
+- File format inspection.
+- File metadata inspection.
+- Duplicate detection.
+- File size analysis.
+- File organization.
+- Supported file conversion.
+- Integrity checking.
+- Temporary-file cleanup.
+
+Handle unsupported or corrupted archives safely.
+
+---
+
+PART 7 — CROSS-TOOL WORKFLOWS
+
+This is a major product differentiator.
+
+Users should be able to combine compatible operations into one workflow.
+
+Examples:
+
+Image workflow
+
+Import → Crop → Remove background → Enhance → Resize → Compress → Convert → Save.
+
+Document workflow
+
+Scan → Clean pages → OCR → Edit → Sign → Compress → Export.
+
+PDF workflow
+
+Merge → Reorder → Remove pages → Add page numbers → Watermark → Compress → Save.
+
+Video workflow
+
+Import → Trim → Crop → Adjust resolution → Compress → Export.
+
+Workflow builder requirements
+
+- Add operations sequentially.
+- Show operation sequence.
+- Reorder operations when safe.
+- Remove operations.
+- Configure each operation.
+- Preview results.
+- Warn about destructive changes.
+- Preserve source files.
+- Avoid unnecessary intermediate copies.
+- Save reusable workflow presets.
+- Run supported workflows in batches.
+
+Validate compatibility between operations.
+
+Do not silently apply an operation in the wrong order.
+
+---
+
+PART 8 — LOCAL AI CAPABILITIES
+
+AI is approved, but strictly local.
+
+No cloud AI and no automatic document uploads.
+
+Provide optional on-device AI capabilities, subject to device capability and available model resources.
+
+Potential capabilities:
+
+- Document summarization.
+- Document question answering.
+- Text extraction assistance.
+- Document classification.
+- Automatic filename suggestions.
+- Table recognition.
+- Key information extraction.
+- Image understanding.
+- OCR correction assistance.
+- Speech transcription.
+- Translation where local models are available.
+- Natural-language tool discovery.
+
+AI rules
+
+- AI features must be optional.
+- Users must know when a local model is needed.
+- Model downloads must be explicit.
+- Provide model storage information.
+- Allow users to manage and remove models.
+- Avoid silently downloading large models.
+- Explain device compatibility.
+- Provide a non-AI alternative where practical.
+- Clearly distinguish extracted facts from AI-generated interpretations.
+- Show source pages or regions for document answers where possible.
+- Require user verification for important extracted information.
+
+If a device cannot support a particular local AI capability, explain this clearly rather than silently relying on a cloud service.
+
+---
+
+PART 9 — UNIVERSAL PROCESSING QUEUE
+
+Create a consistent processing experience across all categories.
+
+Include:
+
+- Active jobs.
+- Pending jobs.
+- Completed jobs.
+- Failed jobs.
+- Cancelled jobs.
+- Meaningful progress.
+- Per-file status.
+- Retry.
+- Cancel.
+- Resume where technically possible.
+- Output destination.
+- Error details.
+- Processing history.
+
+For batch jobs:
+
+- Select multiple files.
+- Apply shared settings.
+- Allow individual settings where necessary.
+- Preview batch configuration.
+- Show individual outcomes.
+- Prevent unintended overwrites.
+
+Never use fake progress or hardcoded success messages.
+
+Only report success after processing and validating the actual output.
+
+---
+
+PART 10 — PROFESSIONAL UI DESIGN SYSTEM
+
+Completely redesign the application interface.
+
+The visual quality must be comparable to a polished professional productivity application.
+
+Design principles
+
+- Clean.
+- Modern.
+- Professional.
+- Consistent.
+- Intuitive.
+- Visually balanced.
+- Accessible.
+- Responsive.
+- Efficient for frequent use.
+
+Use a consistent design system for:
+
+- Typography.
+- Spacing.
+- Icons.
+- Colours.
+- Buttons.
+- Cards.
+- Dialogs.
+- Navigation.
+- Toolbars.
+- Panels.
+- Input controls.
+- Empty states.
+- Error states.
+- Processing indicators.
+
+Provide light and dark themes.
+
+Do not overload screens with buttons.
+
+Do not make every screen look like a dashboard.
+
+Use context-sensitive toolbars and settings appropriate to the active task.
+
+Device-specific UX
+
+Android phones
+
+- Touch-friendly controls.
+- Compact navigation.
+- Clear task progression.
+- Accessible toolbars.
+- Bottom sheets where appropriate.
+- Proper back navigation.
+- No unnecessary scrolling through large tool panels.
+
+Android tablets
+
+- More workspace area.
+- Optional side panels.
+- Split-screen editing layouts.
+- Better multi-selection and drag interactions.
+
+Web
+
+- Desktop-friendly layouts.
+- Keyboard shortcuts.
+- Drag-and-drop.
+- Efficient file selection.
+- Larger preview areas.
+- Resizable panels where useful.
+- Browser download and save handling.
+
+Do not merely stretch the phone UI to fill a larger screen.
+
+---
+
+PART 11 — RELIABILITY, PERFORMANCE AND DATA SAFETY
+
+Preserve user data and improve reliability.
+
+Requirements:
+
+- Efficient memory usage.
+- Large-file handling.
+- Background processing where platform rules permit.
+- Cancellation.
+- Recovery after interruptions.
+- Safe temporary-file handling.
+- Output validation.
+- Error reporting.
+- No unnecessary application freezes.
+- No silent data loss.
+- No unintended overwriting.
+- Safe handling of malformed files.
+- Safe handling of encrypted files.
+- Appropriate permission management.
+
+Preserve originals by default.
+
+For irreversible operations, explain the consequences and request confirmation.
+
+For partially successful operations, clearly report which files or pages succeeded and which failed.
+
+---
+
+PART 12 — PLATFORM AND COMPATIBILITY
+
+Target platforms:
+
+1. Android phones.
+2. Android tablets.
+3. Web browsers.
+
+Inspect the supplied project to determine what platforms are actually present.
+
+If the supplied project currently contains only Android, do not falsely claim that Web support exists.
+
+Develop a realistic Web implementation or companion application as part of the product expansion, reusing compatible functionality and user experience where practical.
+
+Web functionality must respect browser file-access and storage limitations.
+
+Do not promise identical capabilities where the platform does not support them.
+
+All core local processing must remain possible without an online service.
+
+---
+
+PART 13 — PRESERVE AND IMPROVE THE EXISTING CODEBASE
+
+Before modifying the project:
+
+1. Inspect all source files.
+2. Identify existing modules and dependencies.
+3. Identify working features.
+4. Identify incomplete features.
+5. Identify duplicated functionality.
+6. Identify broken workflows.
+7. Identify placeholder implementations.
+8. Identify security and privacy risks.
+9. Identify performance problems.
+10. Identify platform limitations.
+
+Create an internal implementation inventory comparing existing capabilities against this prompt.
+
+Preserve working functionality unless a replacement is demonstrably better.
+
+Do not delete existing useful modules simply because the interface is being redesigned.
+
+Do not perform a careless full rewrite.
+
+If a module needs replacement, preserve its user-facing capability and migrate its data safely.
+
+Preserve the existing package/application identity unless a deliberate, safe migration is required.
+
+Do not remove build configuration, dependencies or important project files without a clear reason.
+
+Do not hardcode demonstration data into production workflows.
+
+---
+
+PART 14 — IMPLEMENTATION PRIORITIES
+
+The complete product vision must be designed for parallel category expansion, but implementation must be delivered in controlled stages.
+
+Stage 1: Universal foundation and complete UX redesign
+
+Implement:
+
+- New product branding.
+- New navigation.
+- Universal search.
+- Direct tool import.
+- Universal file library.
+- Category views.
+- Projects.
+- Workspace continuity.
+- Output handling.
+- Shared processing queue.
+- Responsive design system.
+- Offline and privacy safeguards.
+
+This stage must eliminate the current fundamental user-experience problems.
+
+Stage 2: PDF and Image Studio
+
+Upgrade the existing PDF catalogue and implement a professional Image Studio.
+
+PDF and Image must be treated as major categories, not as secondary additions.
+
+Stage 3: Document and File Utilities
+
+Expand document processing, scanning, text tools, archives and file management.
+
+Stage 4: Video and Audio Studio
+
+Implement real video and audio workflows with appropriate editing interfaces.
+
+Stage 5: Cross-tool workflows and local AI
+
+Introduce workflow presets, compatible operation chaining and optional local AI features.
+
+Stage 6: Production hardening
+
+Perform comprehensive testing, performance improvements, accessibility improvements, privacy verification and platform compatibility testing.
+
+Do not leave unfinished screens pretending to be completed features.
+
+---
+
+PART 15 — FUNCTIONAL QUALITY GATES
+
+Every tool must meet the following minimum requirements before being marked complete:
+
+1. The tool opens correctly.
+2. Its input selection works.
+3. Selected files open directly inside the tool.
+4. Its settings actually affect processing.
+5. Its primary action performs real processing.
+6. Its output is generated correctly.
+7. Its preview reflects the actual output.
+8. Its save/export action works.
+9. Its error handling is meaningful.
+10. It preserves the original unless replacement is explicitly confirmed.
+11. It works offline where promised.
+12. It handles unsupported files honestly.
+
+Audit every visible button, menu, switch, dropdown and interaction.
+
+Remove dead controls.
+
+Do not implement buttons that only change their appearance without performing the advertised action.
+
+Do not use fake processing engines, simulated conversions, mock OCR, placeholder success messages or hardcoded outputs.
+
+If a feature cannot be completed reliably, mark it as incomplete and explain what remains.
+
+---
+
+PART 16 — TESTING REQUIREMENTS
+
+Test the application with:
+
+- Small and large files.
+- Multiple input files.
+- Different file formats.
+- Corrupted files.
+- Encrypted PDFs.
+- Scanned PDFs.
+- Text-based PDFs.
+- Mixed page sizes.
+- Large images.
+- High-resolution images.
+- Long videos.
+- Large audio files.
+- Unsupported formats.
+- Interrupted operations.
+- Low-memory conditions.
+- Offline operation.
+- Repeated processing.
+- Batch processing.
+- Save and recovery workflows.
+
+Test the important user journeys end-to-end.
+
+In particular, test:
+
+A. Open a tool → import a file → process → save.
+
+B. Open a file from the library → choose a tool → process → save.
+
+C. Process a file → open output in another compatible tool → continue processing.
+
+D. Create a project → add multiple file types → work on them → resume later.
+
+E. Run a batch job → interrupt or cancel → inspect results and recover where possible.
+
+F. Close and reopen the application with unsaved and saved work.
+
+G. Run the application offline.
+
+Test Android phone, Android tablet and Web separately.
+
+---
+
+PART 17 — REQUIRED DELIVERABLES
+
+Do not respond with only a plan or a list of suggested changes.
+
+You must work on the supplied source project.
+
+Deliver:
+
+1. Updated complete source project.
+2. Redesigned application UI.
+3. Working universal file-handling experience.
+4. Functional upgraded PDF tools.
+5. Functional Image Studio.
+6. Implemented or clearly staged additional category capabilities.
+7. Project and file management.
+8. Cross-tool workflow functionality.
+9. Offline and local AI capabilities where supported.
+10. Processing queue and recovery improvements.
+11. Updated tests.
+12. Build and run instructions.
+13. A detailed implementation report.
+
+The implementation report must distinguish:
+
+- Completed and tested.
+- Implemented but not fully tested.
+- Partially implemented.
+- Not implemented.
+- Blocked by platform or technical limitations.
+
+List any known limitations and unresolved defects.
+
+Provide buildable project files and a runnable application for the platforms actually completed.
+
+Do not claim that a Web version, tool or feature is complete unless it has actually been implemented and tested.
+
+---
+
+FINAL INSTRUCTION
+
+Think of this as transforming a basic file utility application into a professional All-in-One Productivity Studio.
+
+The most important priorities are:
+
+1. Fix the fundamental user experience.
+2. Build a consistent universal file-handling foundation.
+3. Redesign the entire visual interface.
+4. Upgrade existing PDF tools from basic implementations to genuinely useful professional tools.
+5. Introduce Image Studio as a major category.
+6. Expand into documents, video, audio and file utilities.
+7. Support compatible cross-tool workflows.
+8. Maintain strict offline operation and local-only AI.
+9. Preserve existing working functionality and user data.
+10. Deliver real, tested functionality instead of an attractive but incomplete prototype.
+
+Do not sacrifice functionality for visual appearance.
+
+Do not sacrifice reliability for the number of tools.
+
+Do not sacrifice privacy for convenience.
+
+Do not rebuild working functionality unnecessarily.
+
+Make sensible implementation decisions independently, but never violate the product requirements or privacy decisions above.
+
+Begin by inspecting the supplied existing project, then implement the upgrade in controlled stages. Continue beyond analysis and planning into actual code changes and testing.

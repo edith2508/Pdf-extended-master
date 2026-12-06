@@ -1,0 +1,1019 @@
+BUILD PDF MASTER — A COMPLETE PROFESSIONAL-GRADE ANDROID + WEB PDF APPLICATION FROM SCRATCH
+
+Build a complete, production-ready application named PDF Master.
+
+PDF Master must be a comprehensive, professional PDF management, editing, conversion, scanning, document creation, and productivity application.
+
+The application must run on:
+
+1. Android phones.
+2. Android tablets.
+3. Web browsers on desktop and mobile.
+
+The application must be offline-first, with all essential document processing performed locally on the user's device.
+
+IMPORTANT: Build this application completely from scratch. There is no existing project, prototype, source code, architecture, or implementation to reuse. This prompt is the complete product specification.
+
+Do not create a basic PDF reader with decorative tools. Build a complete application in which every advertised feature has real functionality.
+
+You are responsible for independently determining the appropriate architecture, libraries, processing engines, storage mechanisms, platform integrations, and implementation details. Do not ask the user to make minor technical decisions.
+
+---
+
+1. PRODUCT VISION
+
+PDF Master should bring professional PDF editing, document management, conversion, scanning, security, and business-document creation into one application.
+
+The product must provide:
+
+- A complete PDF reader.
+- A genuine PDF editor.
+- PDF creation from physical documents, images, and supported files.
+- Conversion between PDF and supported document formats.
+- Advanced page management.
+- Document security and signature verification.
+- Form creation and form filling.
+- OCR and searchable document creation.
+- Compression and repair.
+- Document comparison.
+- Business document generation.
+- Batch processing.
+- Local file organization.
+
+Prioritize accuracy, reliability, document integrity, privacy, and ease of use.
+
+2. PLATFORM REQUIREMENTS
+
+Android
+
+Support Android phones and tablets.
+
+Provide:
+
+- Responsive phone and tablet interfaces.
+- Android file picker integration.
+- Access to user-selected local files.
+- Save and export through appropriate Android storage mechanisms.
+- Share and print integration where supported.
+- Camera access for document scanning.
+- Local document storage and workspace management.
+- Reliable handling of large documents.
+- Safe recovery after application interruption.
+
+Web
+
+Provide a complete responsive Web application.
+
+Support desktop and mobile browser layouts.
+
+The Web application must:
+
+- Work offline after the application has been installed or its required resources have been cached.
+- Process documents locally in the browser.
+- Support local file selection, saving, and downloading.
+- Provide suitable browser-based document viewing and editing.
+- Support offline persistence where browser capabilities permit.
+- Recover safely from browser refreshes and interruptions.
+- Clearly communicate browser-specific limitations.
+
+The Android and Web versions should provide consistent functionality, appearance, and workflows wherever platform capabilities permit.
+
+Do not make the Web application merely a marketing website or a simplified companion.
+
+3. OFFLINE-FIRST PROCESSING AND PRIVACY
+
+This is a mandatory product requirement.
+
+1. Core PDF operations must work without an internet connection.
+2. Documents must remain on the user's device during processing.
+3. Do not upload documents to cloud servers for conversion, editing, compression, OCR, signing, comparison, or other essential operations.
+4. Do not require account registration to use the application.
+5. Do not require a subscription or remote server to unlock basic functionality.
+6. Avoid unnecessary network requests and external dependencies at runtime.
+7. Package or locally cache the resources required for offline functionality.
+8. Do not silently fall back to server-based processing.
+9. Clearly identify any optional operation that genuinely requires internet access, and keep it outside essential workflows.
+10. Provide local workspace backup and restore.
+11. Keep document information and processing history private.
+12. Use secure local storage for sensitive application information.
+13. Do not collect or transmit document contents, passwords, signatures, or private metadata without explicit user authorization.
+
+When a document is being processed, it must remain on the device.
+
+4. APPLICATION DESIGN AND USER EXPERIENCE
+
+Create a polished, premium, professional interface.
+
+The visual design should feel like a serious productivity application, not a basic file utility.
+
+Provide:
+
+- Modern home dashboard.
+- Clear tool categories.
+- Searchable tool directory.
+- Recent documents.
+- Favourite tools.
+- File browser.
+- Document workspace.
+- Processing queue.
+- Settings.
+- Help and troubleshooting.
+
+Design separate layouts appropriate for:
+
+- Android phones.
+- Android tablets.
+- Desktop browsers.
+- Mobile browsers.
+
+Use adaptive layouts, readable typography, consistent icons, appropriate spacing, clear hierarchy, and accessible controls.
+
+Support light and dark themes.
+
+Every visible button and control must have a real action. Do not use decorative controls, placeholder pages, or simulated functionality.
+
+5. COMPLETE PDF TOOL DIRECTORY
+
+Implement all 38 tools listed below.
+
+A. CREATE AND CONVERT
+
+1. Create PDF
+
+Allow users to create PDFs from:
+
+- Camera scans.
+- Existing images.
+- Supported document files.
+- Multiple selected files where conversion is supported.
+
+Include page ordering, page sizing, margins, orientation, image quality, and output settings.
+
+2. Image to PDF
+
+- Import multiple images.
+- Preview images.
+- Reorder pages.
+- Rotate and crop images.
+- Select page size.
+- Select orientation.
+- Configure margins.
+- Configure image quality and compression.
+- Generate a single PDF or separate PDFs as appropriate.
+
+3. PDF to Image
+
+- Convert individual pages or all pages into images.
+- Support common image formats.
+- Allow resolution and quality selection.
+- Provide page selection.
+- Support batch conversion.
+- Save images locally.
+
+4. PDF to Word
+
+- Convert supported PDFs into editable Word documents.
+- Preserve text, paragraphs, headings, tables, images, and layout as accurately as possible.
+- Handle scanned PDFs through OCR when available.
+- Preserve page order.
+- Clearly identify unsupported or imperfect formatting.
+- Allow users to preview the result before saving.
+
+5. Word to PDF
+
+- Support DOC and DOCX where reliably supported.
+- Preserve formatting, tables, images, headers, footers, and page breaks.
+- Provide a preview.
+- Allow output page-size and layout settings.
+- Do not silently discard unsupported content.
+
+6. PowerPoint to PDF
+
+- Support PPTX and other formats only where reliably implemented.
+- Preserve slide order, layout, images, text, and supported effects.
+- Allow slide selection.
+- Provide page orientation and output settings.
+- Clearly report unsupported elements or font substitutions.
+
+B. READ AND EDIT
+
+7. Read PDF
+
+Create a full-featured PDF reader.
+
+Include:
+
+- Smooth page navigation.
+- Single-page and continuous scrolling.
+- Zoom controls.
+- Page thumbnails.
+- Search within document.
+- Text selection and copying.
+- Bookmarks.
+- Table of contents navigation.
+- Page rotation for viewing.
+- Document information.
+- Annotation display.
+- Form field interaction.
+- Password-protected PDF support.
+- Recently opened documents.
+- Reading position restoration.
+
+8. Edit PDF
+
+Implement genuine PDF editing.
+
+Where the document structure permits, support:
+
+- Editing existing text.
+- Adding text.
+- Deleting text.
+- Changing text appearance.
+- Font size and formatting.
+- Text colour.
+- Text alignment.
+- Adding and editing images.
+- Moving, resizing, and deleting inserted objects.
+- Adding shapes.
+- Editing supported page objects.
+- Undo and redo.
+- Saving changes.
+- Exporting the edited PDF.
+
+Do not describe a simple text overlay as complete native PDF text editing.
+
+When existing content cannot be edited reliably, clearly distinguish available editing methods and preserve the original document.
+
+9. Extract Text
+
+- Extract selectable PDF text.
+- Preserve reading order as accurately as possible.
+- Support page selection.
+- Allow copying and saving extracted text.
+- Preserve paragraphs and line breaks where possible.
+- Support OCR for scanned documents.
+- Allow export to a plain text file.
+
+10. Document Info
+
+Display available document information, including:
+
+- Title.
+- Author.
+- Subject.
+- Keywords.
+- Creator.
+- Producer.
+- Creation date.
+- Modification date.
+- Page count.
+- Page dimensions.
+- File size.
+- PDF version.
+- Encryption status.
+- Signature information.
+- Embedded attachments where supported.
+
+Allow editing of supported metadata and saving the updated PDF.
+
+11. Make Fillable
+
+Create fillable PDF forms.
+
+- Detect existing form fields where possible.
+- Identify likely field locations.
+- Allow users to add text fields.
+- Checkboxes.
+- Radio buttons.
+- Dropdown lists.
+- Date fields.
+- Signature fields.
+- Required-field settings.
+- Field labels.
+- Field sizing and positioning.
+- Field properties.
+- Preview and test the form.
+- Save a functional fillable PDF.
+
+Do not create fields that merely look interactive but cannot store form data.
+
+C. PAGE MANAGEMENT
+
+12. Merge PDF
+
+- Select multiple PDFs.
+- Preview documents.
+- Reorder source documents.
+- Select individual pages.
+- Merge selected content.
+- Preserve page dimensions and orientation where possible.
+- Save the combined PDF.
+
+13. Split PDF
+
+Support:
+
+- Split by page ranges.
+- Split every page into an individual PDF.
+- Split by selected pages.
+- Split into equal page groups.
+- Split at specified intervals.
+- Preview the split results.
+- Save multiple output files.
+
+14. Delete Pages
+
+- Display page thumbnails.
+- Select individual or multiple pages.
+- Preview selected pages.
+- Confirm deletion.
+- Preserve the remaining page order.
+- Save a new PDF safely.
+
+15. Reorder Pages
+
+- Display visual page thumbnails.
+- Support drag-and-drop reordering.
+- Support multi-page selection.
+- Provide undo and redo.
+- Preserve page content and quality.
+- Save the reordered document.
+
+16. Extract Pages
+
+- Select individual pages or ranges.
+- Extract pages into a separate PDF.
+- Preserve original page quality and content.
+- Allow selected pages to be reordered.
+- Keep the original unchanged.
+
+17. Rotate Pages
+
+- Rotate individual pages or selected ranges.
+- Support 90°, 180°, and 270° rotations.
+- Preview results.
+- Preserve content and page quality.
+- Save rotation changes.
+
+18. Crop
+
+- Crop individual or multiple pages.
+- Provide visual crop boundaries.
+- Allow manual dimensions.
+- Support consistent crop settings across selected pages.
+- Preview the result.
+- Preserve content outside the crop when possible if non-destructive cropping is supported.
+- Do not unintentionally delete original content without explaining the operation.
+
+19. Remove Blank Pages
+
+- Detect genuinely blank pages.
+- Identify pages containing faint marks or minimal content for user review.
+- Allow manual adjustment of detection sensitivity.
+- Preview pages marked for deletion.
+- Let users confirm or exclude individual pages.
+- Never delete pages automatically without an appropriate review step.
+
+D. OPTIMIZATION AND REPAIR
+
+20. Compress PDF
+
+Provide practical compression controls.
+
+- Low, medium, and high compression.
+- Custom quality settings where appropriate.
+- Image downsampling.
+- Image compression.
+- Removal of unnecessary data where safe.
+- Preserve searchable text.
+- Preserve page layout.
+- Display original size and resulting size.
+- Show actual size reduction.
+- Preview quality where practical.
+
+Never claim a reduction that did not occur.
+
+21. Flatten PDF
+
+Support flattening of:
+
+- Form fields.
+- Annotations.
+- Supported markup.
+- Layered content where appropriate.
+
+Allow users to choose what to flatten.
+
+Warn that flattening may make interactive elements non-editable.
+
+Preserve visual appearance as accurately as possible.
+
+22. Repair PDF
+
+Implement genuine repair attempts for damaged PDFs.
+
+- Detect common structural problems.
+- Attempt safe recovery.
+- Recover readable pages where possible.
+- Preserve recovered content.
+- Identify unrecoverable pages.
+- Create a repaired copy instead of overwriting the original by default.
+- Report exactly what was recovered and what could not be recovered.
+
+Do not claim that every corrupted PDF can be repaired.
+
+23. Batch Processing
+
+Allow users to select multiple PDFs and perform supported operations on them.
+
+Support batch:
+
+- Compression.
+- Conversion.
+- Page numbering.
+- Watermarking.
+- Header and footer.
+- Metadata cleanup.
+- Image extraction.
+- Text extraction.
+- Splitting.
+- Other suitable operations.
+
+Include:
+
+- Processing queue.
+- Individual progress.
+- Overall progress.
+- Pause and cancel where supported.
+- Failure reporting.
+- Retry.
+- Output folder selection.
+- Protection against overwriting originals unintentionally.
+
+E. SECURITY
+
+24. Protect PDF
+
+- Set an opening password.
+- Support appropriate PDF encryption.
+- Support permission restrictions where the PDF format allows.
+- Allow users to configure supported restrictions.
+- Confirm password before applying.
+- Explain the difference between opening passwords and permission restrictions.
+- Never store passwords in plain text.
+- Validate that the resulting PDF is protected.
+
+25. Unlock PDF
+
+- Require the correct password.
+- Allow removal of supported PDF restrictions when authorized.
+- Save a new unprotected copy.
+- Never overwrite the original by default.
+- Do not attempt password cracking or claim to bypass encryption without the password.
+
+26. Verify PDF Signatures
+
+Provide genuine digital-signature verification.
+
+- Detect digital signatures.
+- Display signer information.
+- Inspect signature integrity.
+- Identify whether document content changed after signing.
+- Inspect certificate information.
+- Validate certificate chains where possible.
+- Display certificate trust and expiration status.
+- Identify unsupported or unavailable validation checks.
+- Clearly distinguish valid, invalid, untrusted, expired, and unverifiable signatures.
+
+Do not treat a handwritten signature image as a verified cryptographic signature.
+
+F. SIGNING AND PERSONALIZATION
+
+27. Sign PDF
+
+Support handwritten signatures.
+
+- Draw signature.
+- Type signature.
+- Import signature image.
+- Resize and position signature.
+- Apply to selected pages.
+- Save signature for optional reuse under user control.
+- Delete saved signatures.
+- Preview before applying.
+
+Clearly distinguish visual handwritten signatures from cryptographic digital signatures.
+
+28. Watermark PDF
+
+Support:
+
+- Text watermarks.
+- Image watermarks.
+- Position.
+- Size.
+- Rotation.
+- Opacity.
+- Colour.
+- Font.
+- Page selection.
+- Background or foreground placement where supported.
+- Repeated watermark placement.
+- Preview.
+
+29. Page Numbers
+
+- Add page numbers.
+- Configure position.
+- Configure font, size, and colour.
+- Select numbering style.
+- Configure starting number.
+- Configure page offset.
+- Add prefixes and suffixes.
+- Exclude selected pages.
+- Preview before applying.
+
+30. Header and Footer
+
+- Add text headers and footers.
+- Configure alignment.
+- Configure font and size.
+- Configure margins and placement.
+- Support page numbering and date fields where appropriate.
+- Configure first-page exceptions.
+- Apply to selected page ranges.
+- Preview the result.
+
+G. CLEANUP AND EXTRACTION
+
+31. Remove Hidden Info
+
+Inspect and allow removal of supported hidden or sensitive information.
+
+Include:
+
+- Document metadata.
+- Author information.
+- Creation and modification details.
+- Comments.
+- Annotations.
+- Embedded attachments.
+- Supported hidden objects.
+- Other supported document properties.
+
+Show a review before deletion.
+
+Do not claim that every possible form of hidden information has been removed unless it has actually been inspected.
+
+32. Remove Comments
+
+- Detect comments and annotations.
+- Display the detected items.
+- Allow selection of individual or all comments.
+- Remove selected items.
+- Preserve unrelated document content.
+- Preview changes.
+
+33. Clean Up
+
+Provide a consolidated document-cleanup workflow.
+
+Allow users to inspect and remove selected supported items, including:
+
+- Metadata.
+- Comments.
+- Annotations.
+- Unwanted attachments.
+- Unnecessary document information.
+- Other supported removable content.
+
+Show exactly what will be removed before applying.
+
+34. Extract Images
+
+- Detect embedded images.
+- Display image previews.
+- Show image dimensions and available information.
+- Select individual or multiple images.
+- Export images in supported formats.
+- Preserve original quality where possible.
+- Support batch extraction.
+- Provide meaningful file names.
+
+H. DOCUMENT REVIEW AND BUSINESS TOOLS
+
+35. Compare Summary
+
+Allow users to compare two PDF documents.
+
+Identify:
+
+- Added text.
+- Removed text.
+- Changed text.
+- Page-count differences.
+- Structural differences where detectable.
+- Image or visual differences where supported.
+- Important content changes.
+
+Provide a clear comparison summary and page references.
+
+Allow users to inspect differences in detail.
+
+Do not claim that a short summary represents a complete legal or forensic document comparison.
+
+36. Invoice
+
+Provide a professional invoice creator.
+
+Support:
+
+- Business information.
+- Logo.
+- Customer information.
+- Invoice number.
+- Invoice date.
+- Due date.
+- Item descriptions.
+- Quantity.
+- Unit price.
+- Discounts.
+- Taxes.
+- Subtotals.
+- Grand total.
+- Currency.
+- Payment details.
+- Notes and terms.
+- Professional templates.
+- Preview.
+- PDF export.
+
+Perform calculations accurately.
+
+Allow saving reusable customer and business details locally.
+
+37. Receipt
+
+Provide a professional receipt generator.
+
+Support:
+
+- Business details.
+- Customer details where appropriate.
+- Receipt number.
+- Date.
+- Items or service descriptions.
+- Amount paid.
+- Payment method.
+- Taxes and totals.
+- Notes.
+- Signature or acknowledgement where appropriate.
+- Templates.
+- PDF export.
+
+38. Quote
+
+Provide a professional quotation generator.
+
+Support:
+
+- Business information.
+- Customer information.
+- Quote number.
+- Issue date.
+- Expiry date.
+- Item descriptions.
+- Quantity.
+- Unit price.
+- Discounts.
+- Taxes.
+- Subtotals.
+- Total amount.
+- Terms and conditions.
+- Notes.
+- Professional templates.
+- Preview.
+- PDF export.
+
+Keep invoices, receipts, and quotations as editable local documents so users can revise them later.
+
+6. DOCUMENT SCANNER
+
+Implement a complete document-scanning feature.
+
+Support:
+
+- Camera-based scanning.
+- Automatic document-edge detection.
+- Manual edge adjustment.
+- Perspective correction.
+- Rotation.
+- Cropping.
+- Multi-page scanning.
+- Image enhancement.
+- Grayscale.
+- Black-and-white.
+- Colour enhancement.
+- Brightness and contrast.
+- Page reordering.
+- Preview.
+- PDF creation.
+- OCR integration.
+
+Allow users to import existing images as scanned pages.
+
+The scanner must work locally without sending images to a server.
+
+7. OCR AND SEARCHABLE DOCUMENTS
+
+Provide offline OCR using locally available processing resources.
+
+Support:
+
+- Scanned PDF pages.
+- Imported images.
+- Multiple pages.
+- Text recognition.
+- Searchable PDF creation.
+- Extracted text preview.
+- Language selection where supported.
+- Confidence or quality indication where available.
+- Correction of recognized text where practical.
+
+Do not silently treat OCR output as perfectly accurate.
+
+Preserve the original page appearance when creating searchable PDFs.
+
+If language support or recognition quality is limited, communicate that clearly.
+
+8. ANNOTATION AND DOCUMENT MARKUP
+
+Add a professional annotation system.
+
+Include:
+
+- Highlight.
+- Underline.
+- Strikethrough.
+- Freehand drawing.
+- Text notes.
+- Text boxes.
+- Shapes.
+- Arrows.
+- Stamps where appropriate.
+- Colour and thickness selection.
+- Undo and redo.
+- Annotation selection and editing.
+- Annotation deletion.
+- Save and reopen annotations.
+
+Preserve annotation behaviour when supported by the PDF format.
+
+9. FORMS AND DOCUMENT INTERACTION
+
+Provide:
+
+- Reading and filling existing PDF forms.
+- Saving completed forms.
+- Adding form fields through Make Fillable.
+- Text fields.
+- Checkboxes.
+- Radio buttons.
+- Dropdowns.
+- Date fields.
+- Signature fields.
+- Required-field validation.
+- Form reset where appropriate.
+- Flattening completed forms.
+
+Do not confuse visual form elements with functional PDF form fields.
+
+10. FILE MANAGEMENT AND WORKSPACE
+
+Create a complete local document workspace.
+
+Include:
+
+- Recent documents.
+- Favourites.
+- Local folders.
+- File search.
+- Sorting.
+- Filtering.
+- Document thumbnails.
+- File details.
+- Rename.
+- Move.
+- Copy.
+- Delete.
+- Multi-select.
+- Import.
+- Export.
+- Share.
+- Print where supported.
+
+Provide processing history.
+
+Allow users to reopen previous documents and continue supported work.
+
+Support local backup and restore of application settings and user-created templates.
+
+Do not imply automatic cross-device synchronization. Since the application is offline-first, users must be able to transfer files or workspace backups manually between devices.
+
+11. PROCESSING EXPERIENCE
+
+Every operation must provide a clear workflow.
+
+1. Select the tool.
+2. Select or import the document.
+3. Configure relevant options.
+4. Preview the operation where appropriate.
+5. Execute the operation.
+6. Display real progress.
+7. Handle cancellation safely.
+8. Validate the result.
+9. Display success or a meaningful error.
+10. Allow the user to open, save, export, or share the result.
+
+For long-running operations:
+
+- Do not freeze the interface.
+- Provide progress feedback.
+- Handle memory pressure.
+- Allow cancellation where safe.
+- Recover from interruptions where possible.
+- Do not corrupt source files.
+- Keep completed outputs available after a failed subsequent operation.
+
+Use temporary files safely and clean them up when appropriate.
+
+12. DOCUMENT INTEGRITY AND SAFETY
+
+Document integrity is essential.
+
+- Preserve original files by default.
+- Use safe output handling.
+- Avoid silent overwriting.
+- Validate generated PDFs.
+- Verify page counts and file readability.
+- Preserve fonts, images, layout, and metadata where appropriate.
+- Warn about operations that remove interactive features or alter signatures.
+- Explain when a digital signature becomes invalid due to modification.
+- Preserve source files when conversion or repair fails.
+- Report conversion limitations.
+- Avoid claiming success when the output has not been validated.
+
+When modifying a digitally signed document, warn that changes may invalidate existing signatures.
+
+13. PERFORMANCE AND LARGE FILE HANDLING
+
+The application must work reliably with both small and large documents.
+
+- Avoid loading entire large documents into memory unnecessarily.
+- Use efficient page rendering.
+- Support document processing without freezing the UI.
+- Provide page-level rendering where suitable.
+- Handle high-resolution images.
+- Handle large multi-page PDFs.
+- Manage temporary storage.
+- Monitor available memory and storage.
+- Provide useful errors when a document exceeds supported limits.
+- Avoid crashes caused by memory pressure.
+- Keep the application responsive while processing.
+
+Adapt behaviour to the device's actual capabilities.
+
+14. ACCESSIBILITY AND USABILITY
+
+- Provide readable typography.
+- Support appropriate text scaling.
+- Use accessible labels for controls.
+- Maintain sufficient contrast.
+- Provide understandable error messages.
+- Support keyboard interaction on Web.
+- Provide touch-friendly controls on Android.
+- Support screen-reader accessibility where practical.
+- Keep navigation consistent.
+- Avoid unnecessarily complicated workflows.
+
+15. SETTINGS
+
+Provide a comprehensive settings area.
+
+Include:
+
+- Theme.
+- Default save location where supported.
+- Default PDF page size.
+- Default image quality.
+- Default compression level.
+- Default conversion settings.
+- Scanner preferences.
+- OCR preferences.
+- Recent document management.
+- Storage usage.
+- Temporary-file management.
+- Local backup and restore.
+- Privacy controls.
+- Application information.
+- Help and troubleshooting.
+
+All settings must persist locally.
+
+16. QUALITY ASSURANCE AND ACCEPTANCE TESTING
+
+Do not consider the application complete merely because its interface loads.
+
+Test all 38 tools individually and in realistic workflows.
+
+Required testing includes:
+
+1. Creating PDFs from images and scans.
+2. Reading large PDFs.
+3. Editing existing PDF text and objects.
+4. Merging and splitting documents.
+5. Deleting and reordering pages.
+6. Extracting and rotating pages.
+7. Cropping pages.
+8. Removing blank pages.
+9. Compressing PDFs and measuring actual reduction.
+10. Flattening forms and annotations.
+11. Repairing damaged documents.
+12. Creating and filling forms.
+13. Protecting and unlocking PDFs.
+14. Verifying actual digital signatures.
+15. Adding handwritten signatures.
+16. Applying watermarks.
+17. Adding headers, footers, and page numbers.
+18. Removing comments and hidden information.
+19. Extracting images and text.
+20. Comparing two documents.
+21. Generating invoices, receipts, and quotations.
+22. OCR on scanned documents.
+23. Batch processing multiple files.
+24. Offline operation without internet.
+25. Android storage and file-picker integration.
+26. Web offline operation after initial setup.
+27. Large-file performance.
+28. Application interruption and recovery.
+29. Saving, reopening, and validating generated PDFs.
+30. Cross-platform document compatibility.
+
+For every tool, verify:
+
+- The input is accepted correctly.
+- The operation actually executes.
+- The output is valid.
+- The output can be opened again.
+- The original file is not unintentionally damaged.
+- Errors are reported accurately.
+- Offline operation works as specified.
+
+Test on Android phones, tablets, and desktop and mobile Web browsers.
+
+Do not use demo documents or simulated processing as a substitute for real functionality.
+
+17. DELIVERY REQUIREMENTS
+
+Deliver:
+
+1. A complete Android application.
+2. A complete Web application.
+3. Responsive interfaces for all target screen sizes.
+4. Working offline processing.
+5. All 38 requested tools.
+6. Scanner and OCR.
+7. File management and local workspace.
+8. Real document editing and conversion workflows.
+9. Professional invoice, receipt, and quotation generation.
+10. Comprehensive error handling.
+11. Functional settings and persistence.
+12. Appropriate Android build and Web deployment outputs.
+13. Clear instructions for installing and using both versions.
+
+Do not leave placeholder screens, fake buttons, simulated processing, or unfinished essential tools.
+
+If any functionality cannot be implemented reliably on a particular platform, explain the limitation and provide the best genuine alternative rather than pretending it works.
+
+Do not remove requested functionality without a compelling platform limitation.
+
+Make sensible professional decisions for minor details without requiring additional user input.
+
+FINAL PRODUCT STANDARD
+
+PDF Master must feel like a complete professional PDF productivity suite, not a collection of unrelated utilities.
+
+It must combine the reliability of a document reader, the capabilities of a serious PDF editor, the convenience of a scanner, the flexibility of a converter, the organization of a document manager, and the usefulness of business-document tools.
+
+The defining principles are:
+
+- All essential processing happens locally.
+- Documents remain private.
+- Every advertised tool genuinely works.
+- Original documents are protected.
+- Results are validated.
+- Android and Web experiences are both complete.
+- The interface is professional and intuitive.
+- The application is reliable with real-world documents.
+
+Build the complete product, not a demonstration.
